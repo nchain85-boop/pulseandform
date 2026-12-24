@@ -26,5 +26,9 @@ export const NOTES = [['back', '腰椎注意', 'Lower back'], ['pregnant', '孕�
 const NAMES = ['桃子', 'Mia', '阿宁', '小鹿', 'Joey', '可可', '一一', '老陆', 'Ivy', '安安', '麦子', 'Tess', '夏夏', '团子', 'Leo', '青青'];
 /** The people already in a class. Invented, and the same every time you look. */
 export function regulars(key) { const start = Math.floor(pick(key) * NAMES.length), rate = 0.42 + pick(key + 'r') * 0.3; let n = 0; return SPOTS.filter((s) => pick(key + s.id) < rate).slice(0, 10).map((s) => { const r = pick(key + s.id + 'n'); return { spot: s.id, name: NAMES[(start + n++) % NAMES.length], notes: r < 0.13 ? ['back'] : r < 0.2 ? ['pregnant'] : r < 0.28 ? ['postnatal'] : r < 0.36 ? ['knee'] : r < 0.44 ? ['first'] : [] }; }); }
-export const roster = (key, booked = []) => [...regulars(key), ...booked.filter((b) => b.key === key)].sort((a, b) => a.spot - b.spot);
-export const isFree = (key, id, booked = []) => !roster(key, booked).some((p) => p.spot === id);
+/** Everyone in a class. `out` lists regulars who gave their spot up, so the waiting list can move in. */
+export const roster = (key, booked = [], out = {}) => [...regulars(key).filter((p) => !out[key]?.includes(p.spot)), ...booked.filter((b) => b.key === key)].sort((a, b) => a.spot - b.spot);
+export const isFree = (key, id, booked = [], out = {}) => !roster(key, booked, out).some((p) => p.spot === id);
+// Reformer springs. Heavier is not harder: a light carriage makes your core work to stay steady.
+export const SPRINGS = [{ id: 'a', c: '#d23b3b', kg: 11.5, zh: '红', en: 'Red' }, { id: 'b', c: '#d23b3b', kg: 11.5, zh: '红', en: 'Red' }, { id: 'c', c: '#3a72c9', kg: 7, zh: '蓝', en: 'Blue' }, { id: 'd', c: '#f0c22e', kg: 3.5, zh: '黄', en: 'Yellow' }];
+export function feel(on) { const kg = SPRINGS.filter((s) => on.includes(s.id)).reduce((n, s) => n + s.kg, 0); return { kg, travel: kg ? Math.max(.18, 1 - kg / 40) : 0, say: !kg ? ['先挂一根弹簧，床才推得动', 'Hook on a spring before you push'] : kg <= 7 ? ['很轻，床会晃，核心要一直收住', 'Very light. The carriage wobbles, so your core never rests'] : kg <= 15 ? ['适合手臂和舒展，动作可以慢慢来', 'Good for arms and stretching, slow and easy'] : kg <= 24 ? ['大多数腿部动作用这个重量', 'What most leg work uses'] : ['推起来很沉，跳板课会用到', 'A heavy push, used in jump board classes'] }; }

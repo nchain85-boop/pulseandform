@@ -6,6 +6,7 @@
 .lbl { font-size: 13px; fill: #1c3a2b; } .eve .lbl { fill: #f1f3e4; }
 .coach rect { fill: #1c3a2b; } .coach text { fill: #fff; font-size: 14px; text-anchor: middle; } .eve .coach rect { fill: #ffcf73; } .eve .coach text { fill: #1c2a20; }
 .spot { cursor: pointer; outline: 0; } .frame { fill: var(--bed); stroke: var(--line); stroke-width: 1.6; } .pad { fill: var(--pad); } .rail, .spring, .rest { fill: none; stroke: var(--line); stroke-width: 1.4; } .rest { stroke-width: 4; stroke-linecap: round; } .bar { stroke: #1c3a2b; stroke-width: 4; stroke-linecap: round; } .spot text { font-size: 17px; font-weight: 700; text-anchor: middle; fill: #1c3a2b; }
-.taken { cursor: not-allowed; } .taken .frame { fill: none; } .taken .pad { fill: var(--taken); } .taken .bar { stroke: var(--line); } .taken text { fill: #3f4a40; font-weight: 400; } .eve .taken text { fill: #f1f3e4; } .taken > * { opacity: .75; }
+ .taken .frame { fill: none; } .taken .pad { fill: var(--taken); } .taken .bar { stroke: var(--line); } .taken text { fill: #3f4a40; font-weight: 400; } .eve .taken text { fill: #f1f3e4; } .taken > * { opacity: .75; }
 .mine .frame { fill: #1c3a2b; stroke: #1c3a2b; } .mine .pad { fill: var(--lime, #d3ec6a); } .mine .bar { stroke: var(--lime, #d3ec6a); } .mine text { font-size: 22px; } .eve .mine .frame { fill: #ffcf73; stroke: #ffcf73; } .spot:focus-visible .frame, .spot:focus-visible .pad { stroke: var(--coral, #b23a2e); stroke-width: 4; }
 .sight path { fill: none; stroke: #1c3a2b; stroke-width: 2; stroke-dasharray: 2 7; stroke-linecap: round; } .eve .sight path { stroke: #ffe3a6; }
+.wait .frame { fill: none !important; stroke-dasharray: 5 4; stroke-width: 3; } .wait .pad { opacity: .55; }
