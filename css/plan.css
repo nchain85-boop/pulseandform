@@ -1,0 +1,11 @@
+/* The studio plan, shared by the app and the slides. */
+:root { --floor: #ecdcc0; --board: #dcc8a5; --bed: #fff; --pad: #cfdccd; --line: #8a9c8c; --taken: #b9c2b4; --glass: #8fd0de; }
+.floor { fill: var(--floor); transition: fill .5s; } .board { stroke: var(--board); stroke-width: 1; transition: stroke .5s; } .plan ellipse, .plan > path[fill] { pointer-events: none; }
+.plan.eve { --floor: #4a4038; --board: #5a4e43; --bed: #d9d4c4; --pad: #a9b3a2; --line: #6f7566; --taken: #6d6a62; }
+.wall { fill: none; stroke: #1c3a2b; stroke-width: 5; } .eve .wall { stroke: #0d161c; } .mirror { stroke: #eaf6f7; stroke-width: 5; } .glass { stroke: var(--glass); stroke-width: 7; } .eve .glass { stroke: #34506b; }
+.lbl { font-size: 13px; fill: #1c3a2b; } .eve .lbl { fill: #f1f3e4; }
+.coach rect { fill: #1c3a2b; } .coach text { fill: #fff; font-size: 14px; text-anchor: middle; } .eve .coach rect { fill: #ffcf73; } .eve .coach text { fill: #1c2a20; }
+.spot { cursor: pointer; outline: 0; } .frame { fill: var(--bed); stroke: var(--line); stroke-width: 1.6; } .pad { fill: var(--pad); } .rail, .spring, .rest { fill: none; stroke: var(--line); stroke-width: 1.4; } .rest { stroke-width: 4; stroke-linecap: round; } .bar { stroke: #1c3a2b; stroke-width: 4; stroke-linecap: round; } .spot text { font-size: 17px; font-weight: 700; text-anchor: middle; fill: #1c3a2b; }
+.taken { cursor: not-allowed; } .taken .frame { fill: none; } .taken .pad { fill: var(--taken); } .taken .bar { stroke: var(--line); } .taken text { fill: #3f4a40; font-weight: 400; } .eve .taken text { fill: #f1f3e4; } .taken > * { opacity: .75; }
+.mine .frame { fill: #1c3a2b; stroke: #1c3a2b; } .mine .pad { fill: var(--lime, #d3ec6a); } .mine .bar { stroke: var(--lime, #d3ec6a); } .mine text { font-size: 22px; } .eve .mine .frame { fill: #ffcf73; stroke: #ffcf73; } .spot:focus-visible .frame, .spot:focus-visible .pad { stroke: var(--coral, #b23a2e); stroke-width: 4; }
+.sight path { fill: none; stroke: #1c3a2b; stroke-width: 2; stroke-dasharray: 2 7; stroke-linecap: round; } .eve .sight path { stroke: #ffe3a6; }

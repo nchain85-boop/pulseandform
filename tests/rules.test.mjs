@@ -1,0 +1,11 @@
+import test from 'node:test'; import assert from 'node:assert/strict';
+globalThis.location = { search: '' }; globalThis.document = { documentElement: {}, addEventListener() {} };
+const R = await import('../js/studio.js'); const days = Array.from({ length: 60 }, (_, i) => new Date(Date.UTC(2027, 0, 1 + i)).toISOString().slice(0, 10)), all = days.flatMap(R.classesOn);
+test('eight reformers and four mats, none overlapping', () => { assert.equal(R.SPOTS.filter((s) => s.kind === 'bed').length, 8); assert.equal(R.SPOTS.length, 12); for (const a of R.SPOTS) for (const b of R.SPOTS) if (a !== b) assert.ok(Math.abs(a.x - b.x) > 38 || Math.abs(a.y - b.y) >= 91); });
+test('left spots are nearer the window, front spots nearer the coach', () => { assert.ok(R.sense(R.spot(1)).window < R.sense(R.spot(4)).window); for (const i of [1, 2, 3, 4]) assert.ok(R.sense(R.spot(i)).coach < R.sense(R.spot(i + 4)).coach && R.sense(R.spot(i + 4)).coach < R.sense(R.spot(i + 8)).coach); });
+test('every day has five classes, and each has the right coach', () => { for (const c of all) assert.equal(c.coach, R.FOCUS[c.focus].coach); assert.equal(all.length, 300); });
+test('every class has people and at least two free spots', () => { for (const c of all) { const n = R.roster(c.key).length; assert.ok(n >= 1 && n <= 10, c.key); } });
+test('nobody is in one class twice, and no spot is shared', () => { for (const c of all) { const p = R.roster(c.key); assert.equal(new Set(p.map((x) => x.name)).size, p.length); assert.equal(new Set(p.map((x) => x.spot)).size, p.length); } });
+test('a booking takes its spot in that class only', () => { const [a, b] = all, id = R.SPOTS.find((s) => R.isFree(a.key, s.id) && R.isFree(b.key, s.id)).id, k = [{ key: a.key, spot: id, name: 'x', notes: [] }]; assert.equal(R.isFree(a.key, id, k), false); assert.equal(R.isFree(b.key, id, k), true); });
+test('the pack is cheaper per class', () => assert.ok(R.PRICE.pack / R.PRICE.packSize < R.PRICE.one));
+test('every focus can be found within a week', () => { for (let i = 0; i < 50; i += 7) for (const f of Object.keys(R.FOCUS)) assert.ok(days.slice(i, i + 7).flatMap(R.classesOn).some((c) => c.focus === f)); });
